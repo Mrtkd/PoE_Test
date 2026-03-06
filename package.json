@@ -1,0 +1,25 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "PoE_InformationAPP",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mrtkd/PoE_Test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Mrtkd/PoE_Test/issues"
+  },
+  "homepage": "https://github.com/Mrtkd/PoE_Test#readme",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "puppeteer": "^24.38.0"
+  }
+}
