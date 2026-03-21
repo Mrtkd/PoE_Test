@@ -1,0 +1,67 @@
+name: Daily Scrape and Article Generation
+
+on:
+  schedule:
+    # 毎日深夜3時 (JST) = 前日の18:00 (UTC)
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          # Node.jsの依存関係をインストール
+          if [ -f package.json ]; then npm install; fi
+          # Pythonの依存関係をインストール
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Scraping Script (Node.js)
+        run: |
+          # Node.jsによるスクレイピングの実行 (装備、スキル、クラフト情報を取得・重複排除してJSONで保存)
+          # 例: node scripts/scrape.js
+          echo "Please configure the actual scraping command here"
+          # npm run scrape
+
+      - name: Generate Japanese Strategy Articles (Python & OpenAI API)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          # OpenAI APIを使用してスクレイピングデータから記事を生成
+          # 例: python scripts/generate_article.py
+          echo "Please configure the actual article generation command here"
+          # python scripts/generate.py
+
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # 新しく生成されたファイル（JSONやMarkdownなど）をステージング
+          git add .
+
+          # 変更がある場合のみコミットしてプッシュ
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-generate new articles from scraped data"
+            git push
+          else
+            echo "No changes to commit."
+          fi
